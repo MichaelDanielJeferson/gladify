@@ -1,0 +1,1 @@
+C:\Users\Michael Daniel\Documents\Flutter_Profesional\update_version\gladify_4\android\app\src\main\cpp\CMakeLists.txt

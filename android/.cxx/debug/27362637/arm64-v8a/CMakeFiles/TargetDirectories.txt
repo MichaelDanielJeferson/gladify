@@ -1,0 +1,3 @@
+C:/Users/Michael Daniel/Documents/Flutter_Profesional/update_version/gladify_4/android/.cxx/debug/27362637/arm64-v8a/CMakeFiles/fvp_patch.dir
+C:/Users/Michael Daniel/Documents/Flutter_Profesional/update_version/gladify_4/android/.cxx/debug/27362637/arm64-v8a/CMakeFiles/edit_cache.dir
+C:/Users/Michael Daniel/Documents/Flutter_Profesional/update_version/gladify_4/android/.cxx/debug/27362637/arm64-v8a/CMakeFiles/rebuild_cache.dir

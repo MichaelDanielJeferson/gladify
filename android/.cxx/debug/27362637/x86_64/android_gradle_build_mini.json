@@ -1,0 +1,27 @@
+{
+  "buildFiles": [
+    "C:\\Users\\Michael Daniel\\Documents\\Flutter_Profesional\\update_version\\gladify_4\\android\\app\\src\\main\\cpp\\CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "C:\\Users\\Michael Daniel\\AppData\\Local\\Android\\Sdk\\cmake\\3.22.1\\bin\\ninja.exe",
+      "-C",
+      "C:\\Users\\Michael Daniel\\Documents\\Flutter_Profesional\\update_version\\gladify_4\\android\\.cxx\\debug\\27362637\\x86_64",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "C:\\Users\\Michael Daniel\\AppData\\Local\\Android\\Sdk\\cmake\\3.22.1\\bin\\ninja.exe",
+    "-C",
+    "C:\\Users\\Michael Daniel\\Documents\\Flutter_Profesional\\update_version\\gladify_4\\android\\.cxx\\debug\\27362637\\x86_64",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "fvp_patch::@6890427a1f51a3e7e1df": {
+      "artifactName": "fvp_patch",
+      "abi": "x86_64",
+      "output": "C:\\Users\\Michael Daniel\\Documents\\Flutter_Profesional\\update_version\\gladify_4\\android\\.cxx\\debug\\27362637\\x86_64\\libfvp_patch.a",
+      "runtimeFiles": []
+    }
+  }
+}

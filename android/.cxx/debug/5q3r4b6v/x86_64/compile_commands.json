@@ -1,0 +1,7 @@
+[
+{
+  "directory": "C:/Users/Michael Daniel/Documents/Flutter_Profesional/update_version/gladify_4/android/.cxx/debug/5q3r4b6v/x86_64",
+  "command": "C:\\Users\\MICHAE~1\\AppData\\Local\\Android\\Sdk\\ndk\\270~1.120\\TOOLCH~1\\llvm\\prebuilt\\WINDOW~1\\bin\\CLANG_~1.EXE --target=x86_64-none-linux-android31 --sysroot=\"C:/Users/Michael Daniel/AppData/Local/Android/Sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/windows-x86_64/sysroot\" -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -fno-limit-debug-info  -fPIC -o CMakeFiles\\fvp_patch.dir\\dummy.cpp.o -c \"C:\\Users\\Michael Daniel\\Documents\\Flutter_Profesional\\update_version\\gladify_4\\android\\app\\src\\main\\cpp\\dummy.cpp\"",
+  "file": "C:\\Users\\Michael Daniel\\Documents\\Flutter_Profesional\\update_version\\gladify_4\\android\\app\\src\\main\\cpp\\dummy.cpp"
+}
+]

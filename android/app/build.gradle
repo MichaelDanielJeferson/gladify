@@ -1,0 +1,185 @@
+// plugins {
+//     id "com.android.application"
+//     id "kotlin-android"
+//     id "dev.flutter.flutter-gradle-plugin"
+// }
+
+// android {
+//     namespace = "com.example.gladify"
+//     compileSdk = 36
+//     ndkVersion = "27.0.12077973"
+
+//     compileOptions {
+//         sourceCompatibility = JavaVersion.VERSION_17
+//         targetCompatibility = JavaVersion.VERSION_17
+//         coreLibraryDesugaringEnabled true
+//     }
+
+//     kotlinOptions {
+//         jvmTarget = JavaVersion.VERSION_17
+//     }
+
+//     defaultConfig {
+//         applicationId = "com.example.gladify"
+//         minSdk = 31
+//         targetSdk = 36
+//         versionCode = 1
+//         versionName = "1.0.0"
+
+//         // Paksa semua modul native menautkan c++_shared
+//         externalNativeBuild {
+//             cmake {
+//                 arguments "-DANDROID_STL=c++_shared"
+//                 cppFlags "-std=c++17"
+//             }
+//         }
+//     }
+
+//     // Tautkan skrip patch untuk memaksa fvp menautkan c++_shared
+//     externalNativeBuild {
+//         cmake {
+//             path "src/main/cpp/CMakeLists.txt"
+//         }
+//     }
+
+//     buildTypes {
+//         release {
+//             signingConfig = signingConfigs.debug
+//         }
+//     }
+// }
+
+// dependencies {
+//     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+// }
+
+// flutter {
+//     source = "../.."
+// }
+
+// // Workaround: Salin APK ke lokasi yang dicari Flutter CLI
+// def flutterOutDir = file("$buildDir/outputs/flutter-apk")
+// def cliOutDir = new File(rootDir.parentFile, "build/app/outputs/flutter-apk")
+
+// tasks.register("syncFlutterApks", Copy) {
+//     from(flutterOutDir)
+//     into(cliOutDir)
+//     doFirst {
+//         cliOutDir.mkdirs()
+//         println "[patch] syncFlutterApks: from=${flutterOutDir} -> to=${cliOutDir}"
+//     }
+//     doLast {
+//         println "[patch] syncFlutterApks: done"
+//     }
+// }
+
+// android.applicationVariants.all { variant ->
+//     def cap = variant.name.capitalize()
+//     ["package${cap}", "assemble${cap}"].each { tname ->
+//         tasks.matching { it.name == tname }.all { t ->
+//             t.finalizedBy(tasks.named("syncFlutterApks"))
+//             println "[patch] hook -> ${t.name} finalizedBy syncFlutterApks"
+//         }
+//     }
+// }
+
+
+
+
+
+
+
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+android {
+    namespace = "com.example.gladify"
+    compileSdk = 36
+    ndkVersion = "27.0.12077973"
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+        coreLibraryDesugaringEnabled true
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        applicationId = "com.example.gladify"
+        minSdk = 31
+        targetSdk = 36
+        versionCode = 1
+        versionName = "1.0.0"
+
+        // ============================================================
+        // FIX: UnsatisfiedLinkError pdf_render_maintained
+        // Paksa hanya ABI yang didukung yang dikemas ke APK.
+        // ============================================================
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a'
+            // Kalau butuh emulator x86_64, aktifkan baris di bawah:
+            // abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86_64'
+        }
+
+        // Paksa semua modul native menautkan c++_shared
+        externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_STL=c++_shared"
+                cppFlags "-std=c++17"
+            }
+        }
+    }
+
+    // Tautkan skrip patch untuk memaksa fvp menautkan c++_shared
+    externalNativeBuild {
+        cmake {
+            path "src/main/cpp/CMakeLists.txt"
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.debug
+        }
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+}
+
+flutter {
+    source = "../.."
+}
+
+// Workaround: Salin APK ke lokasi yang dicari Flutter CLI
+def flutterOutDir = file("$buildDir/outputs/flutter-apk")
+def cliOutDir = new File(rootDir.parentFile, "build/app/outputs/flutter-apk")
+
+tasks.register("syncFlutterApks", Copy) {
+    from(flutterOutDir)
+    into(cliOutDir)
+    doFirst {
+        cliOutDir.mkdirs()
+        println "[patch] syncFlutterApks: from=${flutterOutDir} -> to=${cliOutDir}"
+    }
+    doLast {
+        println "[patch] syncFlutterApks: done"
+    }
+}
+
+android.applicationVariants.all { variant ->
+    def cap = variant.name.capitalize()
+    ["package${cap}", "assemble${cap}"].each { tname ->
+        tasks.matching { it.name == tname }.all { t ->
+            t.finalizedBy(tasks.named("syncFlutterApks"))
+            println "[patch] hook -> ${t.name} finalizedBy syncFlutterApks"
+        }
+    }
+}
